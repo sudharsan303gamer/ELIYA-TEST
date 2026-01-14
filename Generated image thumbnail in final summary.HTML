@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Éliya - Final Summary Mockup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        h2.section-title {
+            color: #888;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .mockup-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #111;
+            border-radius: 50px;
+            padding: 12px;
+            box-shadow: 
+                0 0 0 2px #333,
+                0 50px 100px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            background: #fafafa;
+        }
+
+        /* Status bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 10;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            background: #fafafa;
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 54px 20px 16px;
+            background: #fafafa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .header-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #111;
+            margin-left: 8px;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: #888;
+            margin-left: auto;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 20px;
+            height: calc(100% - 120px);
+            overflow-y: auto;
+        }
+
+        /* Current Version Styles */
+        .current .content {
+            padding-top: 10px;
+        }
+
+        .text-wall {
+            background: #f0f0f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .text-wall p {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .submission-msg {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .submission-msg .icon {
+            width: 60px;
+            height: 60px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: #4caf50;
+        }
+
+        .submission-msg h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .submission-msg p {
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Proposed Version Styles */
+        .proposed .content {
+            padding: 16px;
+        }
+
+        /* Generated Image Card */
+        .generated-image-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .image-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .generated-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .style-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .image-actions {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+            color: #333;
+        }
+
+        .image-card-content {
+            padding: 16px;
+        }
+
+        .image-card-content h4 {
+            font-size: 16px;
+            color: #111;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .image-card-content p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .summary-card h4 {
+            font-size: 13px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .summary-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #f5f5f5;
+            padding: 8px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag.highlight {
+            background: linear-gradient(135deg, #c9a96e 0%, #d4b87a 100%);
+            color: white;
+        }
+
+        .tag svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .detail-item {
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .detail-item .label {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .detail-item .value {
+            font-size: 15px;
+            color: #222;
+            font-weight: 500;
+        }
+
+        /* Success Footer */
+        .success-footer {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .success-footer .checkmark {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .success-footer .checkmark svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .success-footer h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .success-footer p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Labels */
+        .label-tag {
+            margin-top: 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .label-tag.bad { color: #ef4444; }
+        .label-tag.good { color: #22c55e; }
+    </style>
+</head>
+<body>
+    <!-- Current Version -->
+    <div class="mockup-container">
+        <h2 class="section-title">Current</h2>
+        <div class="phone-frame">
+            <div class="phone-screen current">
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <div class="notch"></div>
+                    <span>100%</span>
+                </div>
+                
+                <div class="header">
+                    <div class="back-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </div>
+                    <div class="header-logo">éliya</div>
+                    <div class="header-subtitle">Interior Design Assistant</div>
+                </div>
+
+                <div class="content">
+                    <div class="text-wall">
+                        <p>Perfect! Let me summarize: It sounds like you have a clear vision for your home! You work from home and prefer open spaces with dim lighting, which creates a cozy atmosphere. You enjoy having music playing and prefer to watch TV in a group setting. You have pets but no kids or elderly family members living with you, and you don't have guests over often. When it comes to your home style, it seems like you're leaning towards a specific style, though we didn't get into the details. You want to tackle your home updates all at once, and you didn't mention any specific inspirations or comfort zones for investing in the space. Overall, it seems like you're looking to create a comfortable and inviting environment that feels like home! Sound right?</p>
+                    </div>
+
+                    <div class="submission-msg">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"/>
+                            </svg>
+                        </div>
+                        <h3>Your response has been submitted</h3>
+                        <p>Our team will contact you shortly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="label-tag bad">❌ Text wall, no visual payoff</div>
+    </div>
+
+    <!-- Proposed Version -->
+    <div class="mockup-container">
+        <h2 class="section-title">Proposed</h2>
+        <div class="phone-frame">
+            <div class="phone-screen proposed">
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <div class="notch"></div>
+                    <span>100%</span>
+                </div>
+                
+                <div class="header">
+                    <div class="back-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </div>
+                    <div class="header-logo">éliya</div>
+                    <div class="header-subtitle">Interior Design Assistant</div>
+                </div>
+
+                <div class="content">
+                    <!-- Generated Image Card -->
+                    <div class="generated-image-card">
+                        <div class="image-container">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80" alt="Generated Interior" class="generated-image">
+                            <div class="style-badge">✨ Transitional Style</div>
+                            <div class="image-actions">
+                                <div class="action-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                    </svg>
+                                </div>
+                                <div class="action-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="image-card-content">
+                            <h4>Your Living Room Vision</h4>
+                            <p>South Indian style with warm tones</p>
+                        </div>
+                    </div>
+
+                    <!-- Summary Tags -->
+                    <div class="summary-card">
+                        <h4>Your Preferences</h4>
+                        <div class="summary-tags">
+                            <span class="tag highlight">South Indian</span>
+                            <span class="tag">Warm Tones</span>
+                            <span class="tag">Peaceful</span>
+                            <span class="tag">Open Spaces</span>
+                        </div>
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="label">Household</div>
+                            <div class="value">2 Adults, 1 Pet</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label">Budget</div>
+                            <div class="value">₹50L - 75L</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label">Timeline</div>
+                            <div class="value">All at once</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label">Lighting</div>
+                            <div class="value">Dim, Cozy</div>
+                        </div>
+                    </div>
+
+                    <!-- Success Footer -->
+                    <div class="success-footer">
+                        <div class="checkmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"/>
+                            </svg>
+                        </div>
+                        <h3>Submitted Successfully!</h3>
+                        <p>Our design team will reach out within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="label-tag good">✓ Visual recap + structured summary</div>
+    </div>
+</body>
+</html>

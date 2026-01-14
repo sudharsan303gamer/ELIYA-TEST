@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Éliya - Lifestyle Section Progress Mockup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        h2.section-title {
+            color: #888;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .mockup-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #111;
+            border-radius: 50px;
+            padding: 12px;
+            box-shadow: 
+                0 0 0 2px #333,
+                0 50px 100px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            background: #fafafa;
+        }
+
+        /* Status bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 10;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            background: transparent;
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 54px 20px 12px;
+            background: white;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .header-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #111;
+            margin-left: 8px;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            color: #888;
+            margin-left: auto;
+        }
+
+        /* ============ CURRENT VERSION ============ */
+        .current .content {
+            padding: 16px 20px;
+            height: calc(100% - 110px);
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .current .chat-bubble {
+            background: #f0f0f0;
+            border-radius: 18px 18px 18px 4px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            max-width: 85%;
+        }
+
+        .current .chat-bubble p {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .current .options-list {
+            margin-bottom: 16px;
+        }
+
+        .current .option-item {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .current .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+        }
+
+        .current .option-item.selected .option-radio {
+            border-color: #2196F3;
+            background: #2196F3;
+        }
+
+        .current .user-response {
+            background: #2196F3;
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+            padding: 12px 16px;
+            margin-left: auto;
+            margin-bottom: 16px;
+            max-width: 60%;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        /* ============ PROPOSED VERSION ============ */
+        
+        /* Progress Header */
+        .progress-header {
+            background: white;
+            padding: 0 20px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 6px;
+            background: #e8e8e8;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a96e 0%, #d4b87a 100%);
+            border-radius: 100px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: #888;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Section Pills */
+        .section-pills {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .section-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .section-pill {
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .section-pill.completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .section-pill.active {
+            background: linear-gradient(135deg, #c9a96e 0%, #d4b87a 100%);
+            color: white;
+        }
+
+        .section-pill.upcoming {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        /* Content Area */
+        .proposed .content {
+            padding: 20px;
+            height: calc(100% - 180px);
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .section-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffedd5 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 22px;
+            height: 22px;
+            color: #c9a96e;
+        }
+
+        .section-info h3 {
+            font-size: 16px;
+            color: #222;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .section-info p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* Question */
+        .question-text {
+            font-size: 17px;
+            color: #222;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-card {
+            background: #fafafa;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 16px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            background: #f5f5f5;
+        }
+
+        .option-card.selected {
+            background: #fff9f0;
+            border-color: #c9a96e;
+        }
+
+        .option-card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .option-card .text {
+            font-size: 13px;
+            color: #444;
+            font-weight: 500;
+        }
+
+        /* Visual Preview */
+        .visual-preview {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .preview-thumbnail {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .preview-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-thumbnail::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201,169,110,0.3) 0%, transparent 100%);
+        }
+
+        .preview-info {
+            flex: 1;
+        }
+
+        .preview-info .label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .preview-info .title {
+            font-size: 14px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .preview-info .subtitle {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 2px;
+        }
+
+        .preview-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #c9a96e;
+            font-weight: 500;
+        }
+
+        /* Bottom Action */
+        .bottom-action {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 20px 34px;
+            background: linear-gradient(180deg, transparent 0%, white 30%);
+        }
+
+        .proceed-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #222 0%, #333 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .proceed-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Labels */
+        .label-tag {
+            margin-top: 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .label-tag.bad { color: #ef4444; }
+        .label-tag.good { color: #22c55e; }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-card {
+            animation: fadeIn 0.4s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Current Version -->
+    <div class="mockup-container">
+        <h2 class="section-title">Current</h2>
+        <div class="phone-frame">
+            <div class="phone-screen current">
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <div class="notch"></div>
+                    <span>100%</span>
+                </div>
+                
+                <div class="header">
+                    <div class="back-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </div>
+                    <div class="header-logo">éliya</div>
+                    <div class="header-subtitle">Interior Design Assistant</div>
+                </div>
+
+                <div class="content">
+                    <div class="user-response">Reading and relaxing</div>
+                    
+                    <div class="chat-bubble">
+                        <p>Nice! How many people live with you?</p>
+                    </div>
+
+                    <div class="options-list">
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>Adults</span>
+                            <span style="margin-left: auto; color: #888;">2</span>
+                        </div>
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>Kids</span>
+                            <span style="margin-left: auto; color: #888;">1</span>
+                        </div>
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>Guests</span>
+                            <span style="margin-left: auto; color: #888;">1</span>
+                        </div>
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>Room Mates</span>
+                            <span style="margin-left: auto; color: #888;">0</span>
+                        </div>
+                    </div>
+
+                    <div class="user-response">Adults: 2 | Kids: 1 | Guests: 1</div>
+
+                    <div class="chat-bubble">
+                        <p>Do you have guests over often?</p>
+                    </div>
+
+                    <div class="options-list">
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>Yes</span>
+                        </div>
+                        <div class="option-item selected">
+                            <div class="option-radio"></div>
+                            <span>No</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-bubble">
+                        <p>Do you have pets?</p>
+                    </div>
+
+                    <div class="options-list">
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>Yes</span>
+                        </div>
+                        <div class="option-item">
+                            <div class="option-radio"></div>
+                            <span>No</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="label-tag bad">❌ No progress indicator, endless scroll feel</div>
+    </div>
+
+    <!-- Proposed Version -->
+    <div class="mockup-container">
+        <h2 class="section-title">Proposed</h2>
+        <div class="phone-frame">
+            <div class="phone-screen proposed">
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <div class="notch"></div>
+                    <span>100%</span>
+                </div>
+                
+                <div class="header">
+                    <div class="back-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </div>
+                    <div class="header-logo">éliya</div>
+                    <div class="header-subtitle">Interior Design Assistant</div>
+                </div>
+
+                <!-- Progress Header -->
+                <div class="progress-header">
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="progress-text">65%</div>
+                    </div>
+                    <div class="section-pills">
+                        <div class="section-pill completed">✓ Style</div>
+                        <div class="section-pill completed">✓ Colors</div>
+                        <div class="section-pill active">Lifestyle</div>
+                        <div class="section-pill upcoming">Budget</div>
+                        <div class="section-pill upcoming">Summary</div>
+                    </div>
+                </div>
+
+                <div class="content">
+                    <!-- Section Card -->
+                    <div class="section-card">
+                        <div class="section-card-header">
+                            <div class="section-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                                    <polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                            </div>
+                            <div class="section-info">
+                                <h3>Your Household</h3>
+                                <p>Question 3 of 5</p>
+                            </div>
+                        </div>
+
+                        <div class="question-text">How would you describe your living situation?</div>
+
+                        <div class="options-grid">
+                            <div class="option-card selected">
+                                <div class="icon">👨‍👩‍👧</div>
+                                <div class="text">Family with kids</div>
+                            </div>
+                            <div class="option-card">
+                                <div class="icon">👫</div>
+                                <div class="text">Couple</div>
+                            </div>
+                            <div class="option-card">
+                                <div class="icon">🧑</div>
+                                <div class="text">Living alone</div>
+                            </div>
+                            <div class="option-card">
+                                <div class="icon">👥</div>
+                                <div class="text">Roommates</div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Preview -->
+                        <div class="visual-preview">
+                            <div class="preview-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=200&q=80" alt="Preview">
+                            </div>
+                            <div class="preview-info">
+                                <div class="label">Building your vision</div>
+                                <div class="title">South Indian Style</div>
+                                <div class="subtitle">Warm tones • Peaceful</div>
+                            </div>
+                            <div class="preview-badge">3/5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action -->
+                <div class="bottom-action">
+                    <button class="proceed-btn">
+                        Continue
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="label-tag good">✓ Progress bar + section pills + visual preview</div>
+    </div>
+</body>
+</html>

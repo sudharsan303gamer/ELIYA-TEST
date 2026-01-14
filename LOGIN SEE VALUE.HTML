@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Éliya - Value Proposition Screen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .section-label {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .mockup-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #1a1a1a;
+            border-radius: 50px;
+            padding: 12px;
+            box-shadow: 
+                0 0 0 2px #333,
+                0 50px 100px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            background: #fefefe;
+        }
+
+        /* Notch */
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 34px;
+            background: #000;
+            border-radius: 0 0 24px 24px;
+            z-index: 100;
+        }
+
+        /* Status bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 24px 8px;
+            z-index: 50;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ============ CURRENT VERSION ============ */
+        .current-screen {
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .current-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: #111;
+            letter-spacing: -1px;
+        }
+
+        /* ============ PROPOSED VERSION ============ */
+        .proposed-screen {
+            background: linear-gradient(180deg, #0f1419 0%, #1a2332 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            padding: 60px 24px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 4px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .logo span {
+            color: #c9a96e;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Before/After Section */
+        .transformation-section {
+            padding: 16px 20px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .transformation-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .transformation-label {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 12px;
+        }
+
+        .transformation-label span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .transformation-images {
+            display: flex;
+            gap: 8px;
+            position: relative;
+        }
+
+        .transform-img {
+            flex: 1;
+            height: 160px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .transform-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .transform-img.before {
+            filter: saturate(0.3);
+        }
+
+        .transform-img.before::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Arrow between images */
+        .transform-arrow {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #c9a96e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(201, 169, 110, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .transform-arrow svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 24px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: white;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .main-title span {
+            color: #c9a96e;
+        }
+
+        .main-subtitle {
+            font-size: 15px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding: 24px 20px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(201, 169, 110, 0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            color: #c9a96e;
+        }
+
+        .feature-text {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            max-width: 80px;
+            line-height: 1.4;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 20px 24px 40px;
+            margin-top: auto;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .cta-button {
+            width: 100%;
+            background: linear-gradient(135deg, #c9a96e 0%, #dbb978 100%);
+            border: none;
+            padding: 18px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(201, 169, 110, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 169, 110, 0.4);
+        }
+
+        .cta-button svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        .cta-note {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .cta-note svg {
+            width: 14px;
+            height: 14px;
+            display: inline;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Labels */
+        .status-label {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-label.bad {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .status-label.good {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        /* Flow Diagram */
+        .flow-section {
+            margin-top: 60px;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .flow-title {
+            color: #888;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .flow-box {
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .flow-box.old {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .flow-box.new {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .flow-box.neutral {
+            background: rgba(255, 255, 255, 0.05);
+            color: #888;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flow-box.highlight {
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.2) 0%, rgba(201, 169, 110, 0.1) 100%);
+            color: #c9a96e;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+
+        .flow-arrow {
+            color: #444;
+            font-size: 20px;
+        }
+
+        .flow-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Current Version -->
+    <div class="mockup-wrapper">
+        <div class="section-label">Current Splash</div>
+        <div class="phone-frame">
+            <div class="phone-screen current-screen">
+                <div class="notch"></div>
+                <div class="current-logo">éliya</div>
+            </div>
+        </div>
+        <div class="status-label bad">❌ No context, no value shown</div>
+    </div>
+
+    <!-- Proposed Version -->
+    <div class="mockup-wrapper">
+        <div class="section-label">Proposed: Value First</div>
+        <div class="phone-frame">
+            <div class="phone-screen proposed-screen">
+                <div class="notch"></div>
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <span>100%</span>
+                </div>
+
+                <!-- Header -->
+                <div class="header">
+                    <div class="logo"><span>é</span>liya</div>
+                    <div class="logo-subtitle">AI Interior Design</div>
+                </div>
+
+                <!-- Before/After Transformation -->
+                <div class="transformation-section">
+                    <div class="transformation-card">
+                        <div class="transformation-label">
+                            <span>Before</span>
+                            <span>After</span>
+                        </div>
+                        <div class="transformation-images">
+                            <div class="transform-img before">
+                                <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=400&q=80" alt="Empty Room">
+                            </div>
+                            <div class="transform-arrow">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </div>
+                            <div class="transform-img after">
+                                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80" alt="Designed Room">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="main-content">
+                    <h1 class="main-title">This is what <span>Éliya</span> creates for you</h1>
+                    <p class="main-subtitle">Answer a few questions, and we'll design your actual room in your chosen style</p>
+                </div>
+
+                <!-- Features -->
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                            </svg>
+                        </div>
+                        <span class="feature-text">AI-Powered Design</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+                            </svg>
+                        </div>
+                        <span class="feature-text">Your Actual Room</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <span class="feature-text">5 Min Process</span>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="cta-section">
+                    <button class="cta-button">
+                        Start Designing
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                    <div class="cta-note">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m0 0v2m0-2h2m-2 0H9m3-10V4" />
+                        </svg>
+                        No signup needed • Uses your apartment data
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="status-label good">✓ Instant value proposition</div>
+    </div>
+
+    <!-- Flow Diagram -->
+    <div class="flow-section">
+        <div class="flow-title">User Flow Comparison</div>
+        
+        <div class="flow-diagram" style="margin-bottom: 24px;">
+            <div class="flow-step">
+                <div class="flow-box old">Login</div>
+                <span class="flow-label">Current</span>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box old">Logo Only</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box old">Questions</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box old">... 40+ screens ...</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box old">Finally see value</div>
+            </div>
+        </div>
+
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <div class="flow-box new">Login</div>
+                <span class="flow-label">Proposed</span>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box highlight">See Value First ✨</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box new">Questions (motivated)</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <div class="flow-box new">Personalized Result</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
